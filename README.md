@@ -1,24 +1,26 @@
-﻿Grubdash Backend Web Assignment:
+GrubDash Backend Web Assignment
 Requirements:
-All tests are passing in Qualified
-All middleware and handler functions have single responsibilities also named individually named functions, bodyGrubDash, bodyGrubText priceIsRight, dishNumValid, statusCorrect. I chose to keep it simple easy to find and to remain consistent with both controllers.
-I used response.locals to pass data. dishSpace and orderExists looks up the ID once and save to res. Then handlers read from there so there is no repeat. 
-.all(methodNotAllowed) on every route(…) call ends with “ .all…” so no unsupported methods return a error 405.
-Id cannot be overwritten so both update handlers copy only editable fields and cannot assign id.
-
+All tests are passing in Qualified.
+Named functions with single responsibilities. All middleware and handler functions have a single responsibility and are individually named (for example bodyGrubDash, bodyGrubText, priceIsRight, dishNumValid, statusCorrect). I chose this to keep the code simple, easy to find, and consistent across both controllers.
+response.locals is used to pass data. dishSpace and orderExists look up the ID once and save the result to response.locals. The handlers then read from there, so nothing is looked up twice.
+.all(methodNotAllowed) ends every route. Every route(...) chain ends with .all(methodNotAllowed), so any unsupported method returns a 405 error.
+The id cannot be overwritten. Both update handlers copy only the editable fields and never assign id.
 Debugging
-Before even writing any code or access controllers, I ran a test and started with 5 passing items which is better than seeing 0. I understood my tasks were to connect each controller and create a route path and there were none. Came across Path not found and understood that mean no rout for that path yet. Mispelled names is how I have been usually getting Reference Errors. I utilized find to work my way around that making sure there were no spelling errors. Based on a previous submission, found from a finished project I noticed I had a broken router chain. Listed router.route(“/:dishId”) and it was on separate lines. I rewrote them as chains instead. 
-
-Log:
-Did not constantly take a look at the time while running tests, but may have ran my first test on 11/30/2026 at 8:35 pm est. That is when I First started.
-Ran a second test after setting up list for dishes finally understanding the structure after speaking with Ruby roughly 1:05pm 12/01/2026
-Reviewed maadderredd github submission roughly around 1:10pm and was able to fix 404 and 405 failures by adding methodNotallowed to routers. Test went to 32 passed 36 failed.
-8:30pm 12/01/2026 Built order controllers and router for list, create, read update, delete and all test were passing. Made sure requirements were met and started Readme file. 
-9:00pm Writing Readme file.
-
+Before writing any code or opening the controllers, I ran the tests and started with 5 passing, which is better than seeing 0. The results helped me understand what I was building: Dishes: create, read, list, and update. Orders: create, read, list, update, and delete. Validation middleware: return the correct 400 errors. Routers: connect URLs to controller functions. Error handling: handle missing resources and unsupported methods.
+Path not found errors. My next discovery was that every failing test said Path not found, which meant no route existed for that path yet. In one run (15 passed, 53 failed), "returns an existing dish and updates the dish failed with Path not found: /dishes-router/42 and /dishes-router/14. I had set up list and create, but there was no /:dishId route or read/update handlers yet, so those requests matched nothing. I fixed this by adding those handlers and routes. The same error appeared for the whole orders router (for example creates a new order and assigns id with Path not found: /orders-router"), which stayed failing until I built the orders controller and router.
+Reference Errors. These usually came from misspelled names. I used Find to check each name and make sure there were no spelling errors.
+Broken router chain. Based on a finished project I reviewed (see References), I noticed I had a broken router chain. I had listed router.route("/:dishId") on separate lines. I rewrote them as chains instead.
+405 errors for unsupported methods. In a run with 32 passed and 36 failed, the dishes delete tests "returns 405 for existing dish" and "returns 405 for non-existent dish" expected a 405 but received a 404. The unsupported method wasn't handled, so the request fell through to the not-found handler. I fixed this by adding .all(methodNotAllowed) to the end of each route chain, and the tests went to 34 passed and 34 failed. The remaining failures were all in the orders router, which I hadn't built yet.
+Design choice and trade-off. The reference project validates inside each handler. I used separate named middleware instead (dishNumValid, statusCorrect, etc.). The trade-off is that there are more functions to keep track of, but each one has a single job, is easy to find, and works the same way in both controllers.
+Process Log
+11/30/2026, about 8:35 pm EST: I didn't constantly check the time while running tests, but this is roughly when I started and ran my first test.
+12/01/2026, about 1:05 pm I started up again: I realized After talking with Ruby from the previous night, I finally understood the structure, set up the dishes list, and ran a second test.
+12/01/2026, about 1:10 pm: I reviewed the maadderredd GitHub submission and used it to fix my router and add methodNotAllowed to the routers. Tests went to 32 passed / 36 failed, then 34 passed / 34 failed.
+12/01/2026, 8:30 pm: I built the orders controller and router (list, create, read, update, delete). All tests passed. I made sure the requirements were met and started this README.
+12/01/2026, 9:00 pm: Writing the README.
+Note on Commit History
+I completed the entire project in the Qualified online editor, which doesn't create Git commits as I work. I only submitted to GitHub once the code was complete, which is why the repository has a single Initial commit containing the whole project. I didn't finish in one sitting. Qualified clocked a full 24 hours of time. The development steps are shown in my process log and the test results described above. Going forward, I'll commit regularly in my own local repo.
 References:
-I did review the entire GrubDash project from a public resource found Github from user maadderredd. I did not copy, just used the approach to fix my router.js and understand the main purpose and structure. From the looks of their file, they validate inside each handler and mine separate named handlers with completely different names etc…
-
-Also used Claude Ai to complete syntax error debugging, missing items like closed brackets or => where needed. Also helped to explain error messages in more detail so I could better understand what I was doing wrong. I created the codes based on research and the reference data found online. 
-
-
+I reviewed the entire GrubDash project from a public GitHub resource by user maadderredd. I did not copy it. I used their approach to fix my router.js and to understand the main purpose and structure. Their project validates inside each handler, while mine uses separate named handlers with completely different names.
+I also used Claude AI for syntax error debugging, such as missing closing brackets or =>, and to explain error messages in more detail so I could better understand what I was doing wrong. I created the code based on research and the reference material found online.
+Finally, I used Claude Ai after resubmitting my work a 2nd time and stillg getting revision to understand what “commit” was. I was not aware of having to submit my project on github before finishing on qualified. Generally that’s how I’ve done it.
